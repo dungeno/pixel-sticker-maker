@@ -1,0 +1,58 @@
+{
+  "name": "pixel-sticker-maker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turn pixel art frames into animated Telegram stickers (.tgs) and check them against Telegram's rules",
+  "keywords": [
+    "telegram",
+    "sticker",
+    "tgs",
+    "lottie",
+    "pixel-art",
+    "custom-emoji"
+  ],
+  "homepage": "https://github.com/dungeno/pixel-sticker-maker",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dungeno/pixel-sticker-maker.git"
+  },
+  "license": "MIT",
+  "author": "DungeNO (https://dungeno.com)",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "types": "./types/index.d.ts",
+  "bin": {
+    "pixel-sticker-maker": "bin/pixel-sticker-maker.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "types",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "check": "npm run types && npm run lint && npm run format && npm test",
+    "types": "tsc -p tsconfig.json && tsc -p tsconfig.types.json",
+    "lint": "eslint .",
+    "format": "prettier --check .",
+    "test": "node --test",
+    "prepack": "tsc -p tsconfig.types.json",
+    "examples": "node examples/teacup.js && node examples/boat.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  }
+}
